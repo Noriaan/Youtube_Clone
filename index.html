@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- top header/nav bar -->
+<header class="header">
+  <div class="header-left">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#" class="logo" id="logoBtn">
+      <svg viewBox="0 0 28 20" class="logo-icon">
+        <path d="M27.4 4.2c-.3-1.2-1.3-2.1-2.5-2.5C22.7 1 14 1 14 1s-8.7 0-10.9.7C1.9 2.1.9 3 .6 4.2 0 6.4 0 10 0 10s0 3.6.6 5.8c.3 1.2 1.3 2.1 2.5 2.5C5.3 19 14 19 14 19s8.7 0 10.9-.7c1.2-.4 2.2-1.3 2.5-2.5.6-2.2.6-5.8.6-5.8s0-3.6-.6-5.8z" fill="#FF0000"/>
+        <polygon points="11,5.7 11,14.3 19,10" fill="#fff"/>
+      </svg>
+      <span>YouTube</span>
+    </a>
+  </div>
+
+  <div class="header-center">
+    <form class="search-form" id="searchForm">
+      <input type="text" id="searchInput" placeholder="Search" autocomplete="off">
+      <button type="submit" class="search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="header-right">
+    <button class="create-btn" aria-label="Create">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Create</span>
+    </button>
+
+    <div class="dropdown-wrap" id="notifWrap">
+      <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.7 21a2 2 0 0 1-3.4 0" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="notif-badge hidden" id="notifDot">0</span>
+      </button>
+      <div class="dropdown-panel notif-panel hidden" id="notifPanel">
+        <div class="notif-panel-head">
+          <h3>Notifications</h3>
+          <button class="icon-btn small" id="notifSettingsBtn" aria-label="Notification settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5-2-3.4-2.3.9a8 8 0 0 0-1.7-1L15 3h-6l-.4 2.6a8 8 0 0 0-1.7 1l-2.3-.9-2 3.4L4.6 11a7.9 7.9 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a8 8 0 0 0 1.7 1L9 21h6l.4-2.6a8 8 0 0 0 1.7-1l2.3.9 2-3.4z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="notif-list" id="notifList"></div>
+      </div>
+    </div>
+
+    <div class="dropdown-wrap" id="avatarWrap">
+      <div class="avatar" id="avatarBtn">Y</div>
+      <div class="dropdown-panel avatar-panel hidden" id="avatarPanel">
+        <div class="avatar-panel-head">
+          <div class="avatar big">Y</div>
+          <div class="avatar-panel-info">
+            <div class="avatar-panel-name">You</div>
+            <div class="avatar-panel-handle">@you</div>
+          </div>
+        </div>
+        <button class="text-link avatar-panel-manage" id="manageAccountBtn">Manage your Google Account</button>
+        <hr class="menu-divider">
+        <button class="menu-item" id="menuYourChannel">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+          <span>Your channel</span>
+        </button>
+        <button class="menu-item" id="menuSwitchAccount">
+          <svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Switch account</span>
+        </button>
+        <button class="menu-item" id="menuSignOut">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Sign out</span>
+        </button>
+        <hr class="menu-divider">
+        <button class="menu-item" id="menuStudio">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v13H4z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M4 6l8-4 8 4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><polygon points="10,10 10,15 14.5,12.5" fill="currentColor"/></svg>
+          <span>YouTube Studio</span>
+        </button>
+        <button class="menu-item" id="menuPurchases">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Purchases and memberships</span>
+        </button>
+        <button class="menu-item" id="menuYourData">
+          <svg viewBox="0 0 24 24"><path d="M4 6a8 3 0 0 0 16 0A8 3 0 0 0 4 6Z" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 6v12a8 3 0 0 0 16 0V6" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 12a8 3 0 0 0 16 0" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+          <span>Your data in YouTube</span>
+        </button>
+        <hr class="menu-divider">
+        <button class="menu-item" id="menuDarkMode">
+          <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+          <span>Appearance: <strong>Dark</strong></span>
+        </button>
+        <button class="menu-item" id="menuLanguage">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+          <span>Display language: <strong>English</strong></span>
+        </button>
+        <button class="menu-item" id="menuRestricted">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M6.5 6.5l11 11" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Restricted Mode: <strong>Off</strong></span>
+        </button>
+        <button class="menu-item" id="menuLocation">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+          <span>Location: <strong>United States</strong></span>
+        </button>
+        <button class="menu-item" id="menuShortcuts">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 10h.01M7 14h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Keyboard shortcuts</span>
+        </button>
+        <hr class="menu-divider">
+        <button class="menu-item" id="menuSettings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5-2-3.4-2.3.9a8 8 0 0 0-1.7-1L15 3h-6l-.4 2.6a8 8 0 0 0-1.7 1l-2.3-.9-2 3.4L4.6 11a7.9 7.9 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a8 8 0 0 0 1.7 1L9 21h6l.4-2.6a8 8 0 0 0 1.7-1l2.3.9 2-3.4z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="menu-item" id="menuHelp">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2 2-2 3.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="12" cy="17" r=".9" fill="currentColor"/></svg>
+          <span>Help</span>
+        </button>
+        <button class="menu-item" id="menuFeedback">
+          <svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+          <span>Send feedback</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- left side menu -->
+<aside class="sidebar" id="sidebar">
+  <nav class="side-nav">
+    <a href="#" class="side-item active" data-view="home">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#" class="side-item" data-view="shorts">
+      <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><polygon points="10,9 10,15 15,12" fill="currentColor"/></svg>
+      <span>Shorts</span>
+    </a>
+  </nav>
+  <hr class="side-divider">
+
+  <!-- subscriptions list -->
+  <div class="side-section">
+    <button class="side-collapsible" data-view="subs">
+      <span>Subscriptions</span>
+    </button>
+    <nav class="side-nav" id="subChannels"></nav>
+    <button class="side-item side-showmore hidden" id="subsShowMoreBtn">
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Show more</span>
+    </button>
+  </div>
+  <hr class="side-divider">
+
+  <!-- "you" section (history/library/etc) -->
+  <div class="side-section">
+    <button class="side-collapsible" id="youToggle">
+      <span>You</span>
+      <svg class="chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <nav class="side-nav" id="youNav">
+      <a href="#" class="side-item" data-action="your-channel">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span>Your channel</span>
+      </a>
+      <a href="#" class="side-item" data-view="history">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l4 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span>History</span>
+      </a>
+      <a href="#" class="side-item" data-view="library">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Playlists</span>
+      </a>
+      <a href="#" class="side-item" data-action="your-channel">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><polygon points="21,8 21,16 17,13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Your videos</span>
+      </a>
+      <a href="#" class="side-item disabled">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg>
+        <span>Watch Later</span>
+      </a>
+      <a href="#" class="side-item" data-view="liked">
+        <svg viewBox="0 0 24 24"><path d="M7 22V10M2 13v6a2 2 0 0 0 2 2h11.4a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 16.6 11H13l1-5.5A1.5 1.5 0 0 0 12.5 4L7 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+        <span>Liked videos</span>
+      </a>
+      <a href="#" class="side-item disabled">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span>Downloads</span>
+      </a>
+    </nav>
+  </div>
+  <hr class="side-divider">
+
+  <!-- more from youtube links -->
+  <div class="side-heading">More from YouTube</div>
+  <nav class="side-nav">
+    <a href="#" class="side-item disabled">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#FF0033"/><polygon points="10,9 10,15 15,12" fill="#fff"/></svg>
+      <span>YouTube Premium</span>
+    </a>
+    <a href="#" class="side-item disabled">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FF0033"/><circle cx="12" cy="12" r="4" fill="#fff"/><circle cx="12" cy="12" r="1.6" fill="#FF0033"/></svg>
+      <span>YouTube Music</span>
+    </a>
+    <a href="#" class="side-item disabled">
+      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="7" fill="#FF0033"/><polygon points="9.5,9 9.5,15 14.5,12" fill="#fff"/></svg>
+      <span>YouTube Kids</span>
+    </a>
+  </nav>
+  <hr class="side-divider">
+
+  <!-- explore section -->
+  <div class="side-section">
+    <div class="side-heading">Explore</div>
+    <nav class="side-nav" id="exploreNav">
+      <a href="#" class="side-item disabled">
+        <svg viewBox="0 0 24 24"><path d="M6 8V6a6 6 0 0 1 12 0v2M4 8h16l-1.5 12a2 2 0 0 1-2 2H7.5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+        <span>Shopping</span>
+      </a>
+      <a href="#" class="side-item disabled">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        <span>Music</span>
+      </a>
+      <a href="#" class="side-item disabled">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 22h8M12 18v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Movies &amp; TV</span>
+      </a>
+      <a href="#" class="side-item exploreExtra hidden">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="12" r="2" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        <span>Live</span>
+      </a>
+      <a href="#" class="side-item exploreExtra hidden">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 8h8v8H8z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        <span>Gaming</span>
+      </a>
+      <a href="#" class="side-item exploreExtra hidden">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 8h10M7 12h10M7 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>News</span>
+      </a>
+      <a href="#" class="side-item exploreExtra hidden">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l4 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span>Sport</span>
+      </a>
+      <a href="#" class="side-item exploreExtra hidden">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Fashion &amp; Beauty</span>
+      </a>
+    </nav>
+    <button class="side-item side-showmore" id="exploreShowMoreBtn">
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Show more</span>
+    </button>
+  </div>
+  <hr class="side-divider">
+
+  <!-- footer links -->
+  <div class="side-footer">
+    <div class="side-footer-links">
+      <a href="#">About</a><a href="#">Press</a><a href="#">Copyright</a>
+      <a href="#">Contact us</a><a href="#">Creators</a>
+      <a href="#">Advertise</a><a href="#">Developers</a>
+    </div>
+    <div class="side-footer-links">
+      <a href="#">Terms</a><a href="#">Privacy</a><a href="#">Policy &amp; Safety</a>
+      <a href="#">How YouTube works</a><a href="#">Test new features</a>
+    </div>
+    <div class="side-footer-copy">© 2026 TubeClone</div>
+  </div>
+</aside>
+
+<div class="scrim" id="scrim"></div>
+
+<main class="main" id="main">
+
+  <!-- home page -->
+  <section id="homeView">
+    <div class="chips" id="chips"></div>
+    <div class="video-grid" id="videoGrid"></div>
+  </section>
+
+  <!-- shorts feed -->
+  <section id="shortsView" class="hidden">
+    <h2 class="view-heading">Shorts</h2>
+    <div class="shorts-grid" id="shortsGrid"></div>
+  </section>
+
+  <!-- subscriptions feed -->
+  <section id="subscriptionsView" class="hidden">
+    <h2 class="view-heading">Subscriptions</h2>
+    <div id="subscriptionsBody"></div>
+  </section>
+
+  <!-- library page -->
+  <section id="libraryView" class="hidden">
+    <h2 class="view-heading">Library</h2>
+    <div class="library-row">
+      <div class="library-row-head">
+        <h3>History</h3>
+        <button class="text-link view-all-link" data-goto="history">
+          View all
+          <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="library-strip" id="libraryHistoryStrip"></div>
+    </div>
+    <div class="library-row">
+      <div class="library-row-head">
+        <h3>Playlists</h3>
+      </div>
+      <div class="library-strip playlist-strip" id="libraryPlaylists"></div>
+    </div>
+  </section>
+
+  <!-- watch history page -->
+  <section id="historyView" class="hidden">
+    <div class="history-layout">
+      <div class="history-main">
+        <div class="view-heading-row">
+          <h2 class="view-heading">Watch history</h2>
+        </div>
+        <div class="history-search-form">
+          <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <input type="text" id="historySearchInput" placeholder="Search watch history">
+        </div>
+        <div id="historyGroups"></div>
+      </div>
+      <div class="history-side">
+        <button class="side-panel-btn" id="clearHistoryBtn">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0-1 14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Clear all watch history</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- liked videos page -->
+  <section id="likedView" class="hidden">
+    <h2 class="view-heading">Liked videos</h2>
+    <div class="video-grid" id="likedGrid"></div>
+  </section>
+
+  <!-- someone's channel page -->
+  <section id="channelView" class="hidden">
+    <div class="channel-header">
+      <img id="channelHeaderAvatar" class="channel-header-avatar" alt="">
+      <div class="channel-header-info">
+        <h2 id="channelHeaderName"></h2>
+        <div class="channel-header-subs" id="channelHeaderSubs"></div>
+        <div class="channel-header-meta" id="channelHeaderMeta"></div>
+      </div>
+      <button class="subscribe-btn" id="channelSubscribeBtn">Subscribe</button>
+    </div>
+    <div class="channel-tabs">
+      <button class="chip active">Videos</button>
+    </div>
+    <div class="video-grid" id="channelVideoGrid"></div>
+  </section>
+
+  <!-- actual video watch page -->
+  <section class="watch-view hidden" id="watchView">
+    <div class="watch-layout">
+      <div class="watch-main">
+        <div class="player" id="player">
+          <img class="player-thumb" id="playerThumb" alt="">
+          <div class="player-inner">
+            <svg viewBox="0 0 24 24" class="play-icon" id="playIcon"><polygon points="9,7 9,17 18,12" fill="#fff"/></svg>
+            <span class="player-label" id="playerLabel">Click to play</span>
+          </div>
+          <div class="player-progress"><div class="player-progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <h1 class="watch-title" id="watchTitle"></h1>
+
+        <div class="watch-meta">
+          <div class="channel-block">
+            <img class="channel-avatar" id="watchChannelAvatar" alt="">
+            <div class="channel-name-block" id="watchChannelLink">
+              <div class="channel-name" id="watchChannelName"></div>
+              <div class="channel-subs" id="watchChannelSubs"></div>
+            </div>
+            <button class="subscribe-btn" id="subscribeBtn">Subscribe</button>
+          </div>
+          <div class="action-buttons">
+            <div class="like-dislike">
+              <button class="pill-btn" id="likeBtn">
+                <svg viewBox="0 0 24 24"><path d="M7 22V10M2 13v6a2 2 0 0 0 2 2h11.4a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 16.6 11H13l1-5.5A1.5 1.5 0 0 0 12.5 4L7 10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+                <span id="likeCount"></span>
+              </button>
+              <span class="pill-divider"></span>
+              <button class="pill-btn" aria-label="Dislike">
+                <svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M7 22V10M2 13v6a2 2 0 0 0 2 2h11.4a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 16.6 11H13l1-5.5A1.5 1.5 0 0 0 12.5 4L7 10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <button class="pill-btn">
+              <svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Share
+            </button>
+            <button class="pill-btn">
+              <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v4l-2 5h18l-2-5V7a5 5 0 0 0-5-5Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+              Save
+            </button>
+          </div>
+        </div>
+
+        <div class="description-box" id="descriptionBox"></div>
+
+        <div class="comments-section">
+          <h3 class="comments-heading" id="commentsHeading"></h3>
+          <form class="comment-form" id="commentForm">
+            <div class="channel-avatar small you-avatar">Y</div>
+            <input type="text" id="commentInput" placeholder="Add a comment...">
+            <button type="submit" class="comment-submit">Comment</button>
+          </form>
+          <div class="comments-list" id="commentsList"></div>
+        </div>
+      </div>
+
+      <div class="watch-sidebar" id="watchSidebar"></div>
+    </div>
+  </section>
+
+  <!-- fullscreen shorts player -->
+  <section class="shorts-watch hidden" id="shortsWatchView">
+    <button class="shorts-close" id="shortsCloseBtn" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="shorts-player" id="shortsPlayer">
+      <img class="shorts-player-thumb" id="shortsPlayerThumb" alt="">
+      <div class="shorts-player-overlay">
+        <div class="shorts-side-actions">
+          <button class="shorts-action-btn" id="shortsLikeBtn">
+            <svg viewBox="0 0 24 24"><path d="M7 22V10M2 13v6a2 2 0 0 0 2 2h11.4a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 16.6 11H13l1-5.5A1.5 1.5 0 0 0 12.5 4L7 10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+            <span id="shortsLikeCount"></span>
+          </button>
+          <button class="shorts-action-btn">
+            <svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Share</span>
+          </button>
+        </div>
+        <div class="shorts-info">
+          <div class="shorts-channel" id="shortsChannelName"></div>
+          <div class="shorts-title" id="shortsTitle"></div>
+        </div>
+      </div>
+    </div>
+    <div class="shorts-nav">
+      <button id="shortsPrevBtn" aria-label="Previous short">
+        <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="shortsNextBtn" aria-label="Next short">
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+
+  function isFormField(tag){
+    return tag === 'INPUT' || tag === 'TEXTAREA';
+  }
+
+  document.addEventListener('copy', function (e) {
+    if (!isFormField(document.activeElement.tagName)) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('cut', function (e) {
+    if (!isFormField(document.activeElement.tagName)) e.preventDefault();
+  });
+
+  // right click menu off
+  document.addEventListener('contextmenu', function (e) {
+    if (!isFormField(e.target.tagName)) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('selectstart', function (e) {
+    if (!isFormField(e.target.tagName)) e.preventDefault();
+  });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
